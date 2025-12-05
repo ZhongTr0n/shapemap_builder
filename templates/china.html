@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>{{ title }}</h2>
+  <hr>
+
+  <div class="dashboard-container">
+    <div class="map-container">
+      <svg id="chinamap" width="900" height="500"></svg>
+    </div>
+    <div class="controls-container">
+      <div class="buttons-container">
+        <button id="select-all-btn" class="toggle-button">Deselect All</button>
+        <button id="download-btn" class="action-button">Download Map Data</button>
+      </div>
+      <div class="country-list">
+        <table id="country-table">
+          <thead>
+            <tr><th>Select</th><th>Province</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <div id="map-tooltip" class="tooltip" style="opacity:0;"></div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="{{ url_for('static', filename='js/mapApp.js') }}"></script>
+
+<script>
+  // Configuration for the China Map
+  const mapConfig = {
+    geojsonUrl: "{{ url_for('static', filename='China.geojson') }}",
+    svgId: "#chinamap",
+    tableId: "#country-table",
+    mapType: "china",       // Triggers specific ID lookup (NAME_1) in mapApp.js
+    width: 900,
+    height: 500,
+    downloadUrl: "{{ url_for('download_topojson') }}"
+  };
+
+  // Initialize
+  document.addEventListener("DOMContentLoaded", () => {
+    const chinaMapApp = new MapApp(mapConfig);
+    chinaMapApp.init();
+  });
+</script>
+{% endblock %}

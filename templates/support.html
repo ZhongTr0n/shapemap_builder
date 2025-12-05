@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Support This Project</h2>
+  <hr>
+
+  <div class="text-center mb-4">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/2048px-Bitcoin.svg.png" alt="Bitcoin Logo" style="max-width: 80px;">
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="alert alert-info text-center">
+        <strong>This tool is free for the community.</strong><br>
+        If you find it useful, please consider supporting the project.<br>
+        Your donations help cover server and domain costs, and keep the tool free for everyone.
+      </div>
+
+      <div class="mb-3 text-center">
+        <div class="mb-2">Donate Bitcoin (BTC):</div>
+        <div class="input-group justify-content-center" style="max-width: 500px; margin: 0 auto;">
+          <input id="btc-address" type="text" class="form-control text-center" value="bc1q8ltdwn29zmy5n9u53a0rs3p07r8809ukyrmfdw" readonly>
+          <button class="btn btn-outline-secondary" type="button" onclick="copyBTC()">Copy</button>
+        </div>
+        <div class="mt-2">
+          <small>
+            <a href="https://blockstream.info/address/bc1q8ltdwn29zmy5n9u53a0rs3p07r8809ukyrmfdw" target="_blank" rel="noopener">View on Blockstream Explorer</a>
+          </small>
+        </div>
+      </div>
+
+      <div class="alert alert-warning text-center">
+        <strong>Why Bitcoin?</strong><br>
+        Bitcoin is international, transparent, and accessible to everyone.<br>
+        Anyone, anywhere can donate without needing a bank account or credit card.<br>
+        All donations are publicly visible on the blockchain for full transparency.
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer mt-5 text-center">
+    Developed by <a href="https://www.zhongtron.me" target="_blank" rel="noopener">ZhongTr0n</a>
+  </footer>
+
+  <script>
+    // --- Copy BTC address ---
+    function copyBTC() {
+      const btcInput = document.getElementById('btc-address');
+      btcInput.select();
+      btcInput.setSelectionRange(0, 99999); // For mobile devices
+      document.execCommand('copy');
+      alert('BTC address copied to clipboard!');
+    }
+  </script>
+{% endblock %}
+

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Shape Map Builder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('world_page') }}">Shape Map Builder</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'world_page' %}active{% endif %}" href="{{ url_for('world_page') }}">World</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'europe_countries_page' %}active{% endif %}" href="{{ url_for('europe_countries_page') }}">Europe (countries)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'europe_regions_page' %}active{% endif %}" href="{{ url_for('europe_regions_page') }}">Europe (regions)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'us_page' %}active{% endif %}" href="{{ url_for('us_page') }}">US</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'china_page' %}active{% endif %}" href="{{ url_for('china_page') }}">China</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'custom_page' %}active{% endif %}" href="{{ url_for('custom_page') }}">Custom</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                     <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'support_page' %}active{% endif %}" href="{{ url_for('support_page') }}">Support</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'about_page' %}active{% endif %}" href="{{ url_for('about_page') }}">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% block content %}
+        <p>Welcome to the basic application shell.</p>
+        {% endblock %}
+    </div>
+
+    <!-- Mobile Warning Modal -->
+    <div class="modal fade" id="mobileModal" tabindex="-1" aria-labelledby="mobileModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-warning">
+            <h5 class="modal-title" id="mobileModalLabel">Desktop Recommended</h5>
+          </div>
+          <div class="modal-body text-center">
+            <p>
+              This tool is not optimized for mobile devices.<br>
+              For the best experience, please visit this website on a desktop or laptop.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">OK, I understand</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer mt-5 text-center">
+    Developed by <a href="https://www.zhongtron.me" target="_blank">ZhongTr0n</a><br>
+    <small class="mt-2 d-block">
+      Enjoying this free app? Consider <a href="{{ url_for('support_page') }}">supporting the project</a> to keep it running!
+    </small>
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+      function isMobile() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      }
+      document.addEventListener("DOMContentLoaded", function() {
+        if (isMobile()) {
+          var modal = new bootstrap.Modal(document.getElementById('mobileModal'));
+          modal.show();
+        }
+      });
+    </script>
+</body>
+</html>

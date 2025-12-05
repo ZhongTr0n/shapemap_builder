@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>About Shape Map Builder</h2>
+  <hr>
+
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <p>
+        Welcome to the free <strong>Shape Map Builder</strong> - your easy-to-use tool for creating custom reference maps tailored to your analytics needs.
+      </p>
+
+      <h4>What is this tool?</h4>
+      <p>
+        Many BI tools (like <strong>Power BI</strong>, <strong>Tableau</strong>, and <strong>Azure Maps</strong>) allow you to display data geographically using custom shape maps. However, finding the exact map boundaries you need—without the clutter of irrelevant regions—can be difficult.
+      </p>
+      <p>
+        This tool allows you to:
+      </p>
+      <ul>
+        <li>Select from multiple base maps (e.g., World, Europe, US, China).</li>
+        <li>Interactively choose the countries or regions you want by clicking on the map or selecting from the table.</li>
+        <li>Download your customized map data as a ZIP file containing both <strong>TopoJSON</strong> (best for Power BI) and <strong>GeoJSON</strong> formats.</li>
+      </ul>
+
+      <h4>How to use the tool</h4>
+      <ol>
+        <li><strong>Choose a base map</strong> from the available options.</li>
+        <li><strong>Select regions</strong> by clicking on the map or checking the boxes in the list.</li>
+        <li><strong>Download the data</strong> as a ZIP file.</li>
+        <li><strong>Import the TopoJSON/GeoJSON file</strong> into your preferred visualization tool:
+          <ul>
+            <li><strong>Power BI:</strong> Use the "Shape Map" visual and upload the TopoJSON file.</li>
+            <li><strong>Tableau:</strong> Import the GeoJSON file as a spatial file.</li>
+            <li><strong>Azure Maps:</strong> Use the GeoJSON file for reference layers.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h4>Why use custom shape maps?</h4>
+      <ul>
+        <li>Visualize data at the exact geographic granularity you need.</li>
+        <li>Highlight specific regions without clutter from irrelevant areas.</li>
+        <li>Create maps for unique geographies like sales territories, service areas, or custom zones.</li>
+      </ul>
+
+    </div>
+  </div>
+
+{% endblock %}

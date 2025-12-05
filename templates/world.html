@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ title }}</h2>
+<hr>
+
+<div class="dashboard-container">
+  <div class="map-container">
+    <svg id="usmap" width="900" height="600"></svg>
+  </div>
+  <div class="controls-container">
+    <div class="buttons-container">
+      <button id="select-all-btn" class="toggle-button">Deselect All</button>
+      <button id="download-btn" class="action-button">Download Map Data</button>
+    </div>
+    <div class="country-list">
+      <table id="state-table">
+        <thead>
+          <tr><th>Select</th><th>State</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="map-tooltip" class="tooltip" style="opacity:0;"></div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="{{ url_for('static', filename='js/mapApp.js') }}"></script>
+<script>
+  // Configuration object for the US Map instance
+  const mapConfig = {
+    geojsonUrl: "{{ url_for('static', filename='US.geojson') }}",
+    svgId: "#usmap",
+    tableId: "#state-table",
+    mapType: "us",
+    width: 900,
+    height: 600,
+    downloadUrl: "{{ url_for('download_topojson') }}"
+  };
+
+  // Initialize and run the application
+  document.addEventListener("DOMContentLoaded", () => {
+    const usMapApp = new MapApp(mapConfig);
+    usMapApp.init();
+  });
+</script>
+{% endblock %}
